@@ -7,14 +7,13 @@ function choose(f) {
   file = f || null;
   $("go").disabled = !file;
   $("result").hidden = true;
-  $("drop").querySelector("small").textContent = file ? file.name : "Choose it, or drop it here";
 }
 $("file").addEventListener("change", (e) => choose(e.target.files[0]));
 addEventListener("dragover", (e) => e.preventDefault());
 addEventListener("drop", (e) => {
   e.preventDefault();
   if (!$("go").dataset.busy && e.dataTransfer.files[0]) {
-    $("file").value = "";
+    $("file").files = e.dataTransfer.files; // shows its name
     choose(e.dataTransfer.files[0]);
   }
 });
