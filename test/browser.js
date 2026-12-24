@@ -36,14 +36,20 @@ async function firefox() {
   const uuid = crypto.randomUUID();
   const o = new ff.Options().addArguments("-headless");
   for (const [k, v] of Object.entries({ "extensions.webextensions.uuids": JSON.stringify({ [ID]: uuid }), "browser.download.folderList": 2, "browser.download.dir": down, "browser.download.always_ask_before_handling_new_types": false })) o.setPreference(k, v);
-  const d = await new Builder().forBrowser("firefox").setFirefoxOptions(o).build();
+  const d = await new Builder().forBrowser("firefox").setFirefoxOptions(o).setFirefoxService(new ff.ServiceBuilder().addArguments("--allow-system-access")).build();
   const xpi = path.join(tmp, "x.xpi");
   fs.copyFileSync(pack, xpi);
   await d.installAddon(xpi, true);
-  await d.get(`moz-extension://${uuid}/popup.html`);
-  const first = await d.getWindowHandle();
+  // Firefox does not let a test go straight to an extension's page, so open it in a tab the way Firefox itself would.
+  const blank = await d.getWindowHandle();
+  await d.setContext("chrome");
+  await d.executeScript("gBrowser.selectedTab = gBrowser.addTrustedTab(arguments[0]);", `moz-extension://${uuid}/popup.html`);
+  await d.setContext("content");
+  const first = await until("instructions tab", async () => (await d.getAllWindowHandles()).find((h) => h !== blank));
+  await d.switchTo().window(first);
+  await until("instructions", () => d.findElements(By.css("#open")).then((x) => x.length));
   await d.findElement(By.css("#open")).click();
-  const next = await until("converter tab", async () => (await d.getAllWindowHandles()).find((h) => h !== first));
+  const next = await until("converter tab", async () => (await d.getAllWindowHandles()).find((h) => h !== first && h !== blank));
   await d.switchTo().window(next);
   await until("converter", () => d.findElements(By.css("#file")).then((x) => x.length));
   const $ = (s) => d.findElement(By.css(s));
