@@ -6,6 +6,8 @@ A browser extension that turns the JSON file you export from a Trello board into
 
 Free, with no account. Made by TRAQX Software. **Not connected to, or endorsed by, Trello or Atlassian.** Trello is a trademark of Atlassian.
 
+![A board's cards in a spreadsheet](pictures/screenshot-1.png)
+
 ## How to use it
 
 1. In Trello, open your board's menu and choose **Print, export, and share**, then **Export as JSON**. If it opens as a page of text, save it with Ctrl + S (⌘ + S on a Mac).
