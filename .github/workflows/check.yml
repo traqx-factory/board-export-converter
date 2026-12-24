@@ -30,7 +30,7 @@ jobs:
       - run: npm run build
       - if: matrix.browser == 'chromium'
         run: |
-          npx playwright-core install --with-deps chromium
+          npx playwright-core install chromium
           echo "CHROME=$(node -p "require('playwright-core').chromium.executablePath()")" >> "$GITHUB_ENV"
       - run: xvfb-run -a npm run test:browser -- ${{ matrix.browser }}
       - if: matrix.browser == 'chromium'
