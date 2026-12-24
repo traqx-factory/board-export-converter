@@ -24,11 +24,11 @@ const css = `*{box-sizing:border-box}body{margin:0;background:#0d6b57;color:#fff
   const q = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
   const shot = async (name, html) => { await q.setContent(`<style>${css}</style>${html}`); await q.waitForTimeout(200); await q.screenshot({ path: out(name) }); };
   const note = "<small>Sample data. Not connected to Trello or Atlassian.</small>";
-  await shot("screenshot-1.png", `<div class="shot"><h1>Your Trello export, in Excel</h1><p>Cards, checklists, comments and attachment links, each on its own sheet.</p>${table(0, [0, 1, 2, 3, 4, 5, 7, 10, 11])}${note}</div>`);
-  await shot("screenshot-2.png", `<div class="shot"><h1 style="width:480px">Choose the file.<br>Press Convert.</h1><p style="width:460px">Export your board as JSON from Trello's own menu, then turn it into Excel or CSV here.<br><br>It all happens on your computer. Nothing is uploaded.</p><img class="app" style="right:64px;top:20px" src="data:image/png;base64,${app}">${note}</div>`);
+  await shot("screenshot-1.png", `<div class="shot"><h1>Your board, in Excel</h1><p>Cards, checklists, comments and attachment links, each on its own sheet.</p>${table(0, [0, 1, 2, 3, 4, 5, 7, 10, 11])}${note}</div>`);
+  await shot("screenshot-2.png", `<div class="shot"><h1 style="width:480px">Choose the file.<br>Press Convert.</h1><p style="width:460px">Export your board as JSON from its own menu, then turn it into Excel or CSV here.<br><br>It all happens on your computer. Nothing is uploaded.</p><img class="app" style="right:64px;top:20px" src="data:image/png;base64,${app}">${note}</div>`);
   await shot("screenshot-3.png", `<div class="shot"><h1>One comment on each row</h1><p>With the card, the date and who wrote it, ready to sort and filter.</p>${table(2, [0, 1, 2, 3, 4, 5])}${note}</div>`);
   const icon = fs.readFileSync(path.join(root, "src/icons/icon.svg")).toString("base64");
   await q.setViewportSize({ width: 440, height: 280 });
-  await shot("promo-440x280.png", `<div style="width:440px;height:280px;display:flex;align-items:center;gap:20px;padding:25px"><img width="118" style="border-radius:26px;border:3px solid #5c9d8f" src="data:image/svg+xml;base64,${icon}"><div><b style="font-size:29px;line-height:1.15">Board Export Converter</b><p style="font-size:16px;margin-top:10px">Trello's JSON file to Excel or CSV</p></div></div>`);
+  await shot("promo-440x280.png", `<div style="width:440px;height:280px;display:flex;align-items:center;gap:20px;padding:25px"><img width="118" style="border-radius:26px;border:3px solid #5c9d8f" src="data:image/svg+xml;base64,${icon}"><div><b style="font-size:29px;line-height:1.15">Board Export Converter</b><p style="font-size:16px;margin-top:10px">A board's JSON file to Excel or CSV</p></div></div>`);
   await b.close();
 })();

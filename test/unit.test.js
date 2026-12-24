@@ -34,6 +34,26 @@ test("says how much Trello left out, and why", () => {
   assert.match(run(board({ cards: [bare] })).warnings[0], /1 card had no counts/);
 });
 
+test("says when custom field values can't be read", () => {
+  const items = [{ idCustomField: "gone", value: { text: "lost" } }, { idCustomField: "l", idValue: "gone" }, { idCustomField: "l", idValue: "o" }, { idCustomField: "t", value: null }, { idCustomField: "c", value: { checked: "false" } }];
+  const customFields = [{ id: "l", name: "Size", type: "list", options: [{ id: "o", value: { text: "L" } }] }, { id: "t", name: "Note", type: "text" }, { id: "c", name: "OK?", type: "checkbox" }];
+  assert.deepEqual(run(board({ cards: [card(1, { customFieldItems: items })], customFields })).warnings, ["2 custom field values are left out, because Trello's file doesn't say what they mean."]);
+  assert.deepEqual(run(board({ cards: [card(1, { customFieldItems: items.slice(2) })], customFields })).warnings, []);
+});
+
+test("warns that a very large file could be missing cards", () => {
+  const cards = (n) => Array.from({ length: n }, (_, i) => card(i + 1));
+  assert.deepEqual(run(board({ cards: cards(999) })).warnings, []);
+  assert.match(run(board({ cards: cards(1000) })).warnings[0], /^This file has 1,000 cards\. We can't tell/);
+  assert.match(W.tables(run(shop))[5].rows.find((r) => r[0] === "Check against Trello")[1], /can't tell if whole cards are missing\.$/);
+});
+
+test("keeps a card's location", () => {
+  const cards = [card(1, { locationName: "Shop", address: "1 Sample Street", coordinates: { latitude: 0, longitude: -1.5 } }), card(2, { coordinates: "51.5,-0.1" }), card(3)];
+  const [t] = W.tables(run(board({ cards })));
+  assert.deepEqual(t.rows.map((r) => r[column(t, "Location")]), ["Shop\n1 Sample Street\n0, -1.5", "51.5,-0.1", null]);
+});
+
 test("refuses files that are not a board", () => {
   assert.throws(() => W.read("<html>"), /isn't a complete JSON file/);
   assert.throws(() => W.read(JSON.stringify(shop).slice(0, 500)), /isn't a complete JSON file/);

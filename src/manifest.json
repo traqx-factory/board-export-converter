@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Board Export Converter for Trello",
+  "name": "Board Export Converter",
   "short_name": "Board Converter",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Turns the JSON file you export from a Trello board into Excel or CSV, on your computer. Not connected to Trello.",
   "icons": {
     "16": "icons/16.png",
@@ -11,7 +11,7 @@
     "128": "icons/128.png"
   },
   "action": {
-    "default_title": "Convert a Trello export",
+    "default_title": "Convert a board export",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/16.png",

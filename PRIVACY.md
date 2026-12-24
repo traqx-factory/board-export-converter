@@ -1,4 +1,4 @@
-# Privacy statement: Board Export Converter for Trello
+# Privacy statement: Board Export Converter
 
 Last updated: 24 December 2026
 

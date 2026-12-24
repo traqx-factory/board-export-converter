@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Board Export Converter for Trello</title>
+    <title>Board Export Converter</title>
     <link rel="icon" href="icons/32.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="page">
     <main>
-      <h1>Trello board to Excel or CSV</h1>
+      <h1>Board export to Excel or CSV</h1>
       <p class="lead">Choose the JSON file you exported from your Trello board. It is read here, on your computer, and sent nowhere.</p>
       <form id="form">
-        <label class="drop" id="drop"><b>Trello's JSON file</b><small>Choose it, or drop it here</small><input type="file" id="file" accept=".json,.txt,application/json" /></label>
+        <label class="drop" id="drop"><b>Your board's JSON file</b><small>Choose it, or drop it here</small><input type="file" id="file" accept=".json,.txt,application/json" /></label>
         <fieldset>
           <legend>File type</legend>
           <label><input type="radio" name="format" value="xlsx" checked /> <span><b>Excel</b><small>Separate sheets for cards, checklists, comments and attachments</small></span></label>
@@ -33,7 +33,7 @@
           <li>If it opens as a page of text, press <b><kbd>Ctrl</kbd> + <kbd>S</kbd></b> (<kbd>⌘</kbd> + <kbd>S</kbd> on a Mac) to save it.</li>
         </ol>
       </details>
-      <p class="hint">Trello puts only a board's last 1,000 actions in its file, so a busy board's older comments can be missing. If any are, we tell you how many.</p>
+      <p class="hint">Trello puts only a board's last 1,000 actions in its file, so a busy board's older comments can be missing. If any are, we tell you how many. We can't tell if whole cards are missing.</p>
       <footer>Not connected to Trello or Atlassian. <a href="https://github.com/traqx-factory/board-export-converter/issues" target="_blank" rel="noopener">Get help</a></footer>
     </main>
     <script src="lib/zip.js"></script>

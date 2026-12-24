@@ -10,16 +10,12 @@
   const who = (m) => m?.fullName || m?.username || "Unknown member";
   const byPos = (a, b) => a.pos - b.pos;
 
-  function customValue(field, item) {
-    if (!item) return null;
-    if (field.type === "list") return field.options?.find((o) => o.id === item.idValue)?.value?.text ?? null;
-    const v = item.value;
-    if (!v) return null;
-    if (field.type === "number") return Number.isFinite(Number(v.number)) ? Number(v.number) : v.number;
-    if (field.type === "date") return date(v.date);
-    if (field.type === "checkbox") return v.checked === "true" ? "Yes" : "No";
-    return v.text ?? null;
-  }
+  // A card's location: its name, address and map position, whichever the file has.
+  const place = (c) => {
+    const at = c.coordinates;
+    const map = at && typeof at === "object" ? [at.latitude, at.longitude].filter((n) => n != null).join(", ") : at;
+    return [c.locationName, c.address, map].filter(Boolean).join("\n") || null;
+  };
 
   W.tables = (data, now = new Date()) => {
     const lists = new Map([...data.board.lists].sort(byPos).map((l, i) => [l.id, { ...l, order: i, cards: 0 }]));
@@ -62,7 +58,8 @@
         comments.map((a) => `${W.localTime(new Date(a.date))} ${who(a.memberCreator)}: ${a.data.text}`).join("\n\n"),
         files.length || null,
         files.map((f) => (f.name && f.name !== f.url ? `${f.name}: ${f.url}` : f.url)).join("\n"),
-        ...fields.map((f) => customValue(f, (c.customFieldItems || []).find((i) => i.idCustomField === f.id))),
+        place(c),
+        ...fields.map((f) => W.customValue(f, (c.customFieldItems || []).find((i) => i.idCustomField === f.id))),
         madeAt(c.id),
         date(c.dateLastActivity),
         c.shortUrl,
@@ -92,6 +89,7 @@
           { title: "Comments", width: 50 },
           { title: "Attachment count", width: 17 },
           { title: "Attachment links", width: 40 },
+          { title: "Location", width: 30 },
           ...fields.map((f) => ({ title: `Field: ${f.name}`, width: 18 })),
           { title: "Created", width: 17 },
           { title: "Last activity", width: 17 },
@@ -116,9 +114,9 @@
           ["Checklist items", out.checklists.length],
           ["Comments", out.comments.length],
           ["Attachments", out.attachments.length],
-          ["Check against Trello", data.warnings.length ? data.warnings.join(" ") : "Every comment, checklist item and attachment that Trello counts on these cards is in this file."],
+          ["Check against Trello", `${data.warnings.length ? data.warnings.join(" ") : "Every comment, checklist item and attachment that Trello counts on these cards is in this file."} This check can't tell if whole cards are missing.`],
           ["Not included", "Other card activity, such as moves and edits. Attachments are links, not files."],
-          ["Made with", "Board Export Converter for Trello, by TRAQX Software. Not connected to or endorsed by Trello or Atlassian."],
+          ["Made with", "Board Export Converter, by TRAQX Software. Not connected to or endorsed by Trello or Atlassian."],
         ],
       },
     ];

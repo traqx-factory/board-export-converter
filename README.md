@@ -1,4 +1,4 @@
-# Board Export Converter for Trello
+# Board Export Converter
 
 A browser extension that turns the JSON file you export from a Trello board into Excel or CSV. For Firefox, Edge and Chrome.
 
@@ -18,16 +18,18 @@ Free, with no account. Made by TRAQX Software. **Not connected to, or endorsed b
 
 **CSV:** one row for each card, with its checklists, comments and attachment links in columns.
 
-Both include labels, members, start and due dates, descriptions and custom fields. You can leave archived cards out.
+Both include labels, members, start and due dates, descriptions, locations and custom fields. You can leave archived cards out.
 
 ## What isn't in the file
 
 - **Older comments on busy boards.** Trello puts only a board's last 1,000 actions in its JSON file. The converter compares the comments with Trello's own count on each card and tells you how many are missing.
+- **Possibly whole cards, on very large boards.** The converter can't tell if any are missing. It reminds you to check when a file has 1,000 cards or more.
 - **Other card activity,** such as moves, edits and votes.
 - **The attachments themselves.** You get links. Links to files stored in Trello need you to be signed in.
 
 ## Good to know
 
+- If the file doesn't explain a custom field's value, that value is left out and you are told how many were.
 - Excel allows 32,767 characters in a cell. Longer text is cut on the Cards sheet, and you are told.
 - In CSV files, text that begins with `=`, `+`, `-` or `@` gets a leading apostrophe, so a spreadsheet program won't run it as a formula.
 - CSV files use commas. If your Excel expects semicolons, choose Excel instead.
