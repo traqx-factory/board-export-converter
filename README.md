@@ -1,7 +1,5 @@
 # Board Export Converter
 
-> **Still being tested. Not released yet.** Please don't rely on it for now.
-
 A browser extension that turns the JSON file you export from a Trello board into Excel or CSV. For Firefox, Edge and Chrome.
 
 Free, with no account. Made by TRAQX Software. **Not connected to, or endorsed by, Trello or Atlassian.** Trello is a trademark of Atlassian.
