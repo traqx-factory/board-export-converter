@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Board Export Converter for Trello</title>
+    <link rel="icon" href="icons/32.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page">
+    <main>
+      <h1>Trello board to Excel or CSV</h1>
+      <p class="lead">Choose the JSON file you exported from your Trello board. It is read here, on your computer, and sent nowhere.</p>
+      <form id="form">
+        <label class="drop" id="drop"><b>Trello's JSON file</b><small>Choose it, or drop it here</small><input type="file" id="file" accept=".json,.txt,application/json" /></label>
+        <fieldset>
+          <legend>File type</legend>
+          <label><input type="radio" name="format" value="xlsx" checked /> <span><b>Excel</b><small>Separate sheets for cards, checklists, comments and attachments</small></span></label>
+          <label><input type="radio" name="format" value="csv" /> <span><b>CSV</b><small>One row for each card, with everything on it</small></span></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="archived" checked /> <span>Include archived cards and lists</span></label>
+        <button id="go" type="submit" disabled>Convert</button>
+      </form>
+      <section id="result" role="status" hidden>
+        <p id="headline"></p>
+        <p id="counts"></p>
+        <ul id="warnings"></ul>
+      </section>
+      <details>
+        <summary>How do I get the file?</summary>
+        <ol>
+          <li>In Trello, open your board's menu and choose <b>Print, export, and share</b>, then <b>Export as JSON</b>.</li>
+          <li>If it opens as a page of text, press <b><kbd>Ctrl</kbd> + <kbd>S</kbd></b> (<kbd>⌘</kbd> + <kbd>S</kbd> on a Mac) to save it.</li>
+        </ol>
+      </details>
+      <p class="hint">Trello puts only a board's last 1,000 actions in its file, so a busy board's older comments can be missing. If any are, we tell you how many.</p>
+      <footer>Not connected to Trello or Atlassian. <a href="https://github.com/traqx-factory/board-export-converter/issues" target="_blank" rel="noopener">Get help</a></footer>
+    </main>
+    <script src="lib/zip.js"></script>
+    <script src="lib/csv.js"></script>
+    <script src="lib/xlsx.js"></script>
+    <script src="lib/read.js"></script>
+    <script src="lib/tables.js"></script>
+    <script src="convert.js"></script>
+  </body>
+</html>

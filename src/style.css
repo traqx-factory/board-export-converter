@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; --ink: #17302b; --soft: #55706a; --line: #cfdcd8; --bg: #fff; --go: #0d6b57; --go-ink: #fff; --warn: #8a4b00; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e6f0ed; --soft: #a3bab4; --line: #3a4f4a; --bg: #16211f; --go: #5cc9ae; --go-ink: #06201a; --warn: #ffc27a; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 14px/1.45 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+h1 { font-size: 17px; margin: 0 0 12px; }
+p { margin: 0 0 10px; overflow-wrap: anywhere; }
+fieldset { border: 0; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+legend { padding: 0; margin-bottom: 6px; color: var(--soft); }
+label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+fieldset label { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+fieldset label:has(:checked) { border-color: var(--go); box-shadow: inset 0 0 0 1px var(--go); }
+.popup { width: 340px; padding: 16px; }
+.page { padding: 32px 16px; }
+main { max-width: 560px; margin: 0 auto; }
+.page h1 { font-size: 24px; }
+ol { margin: 0 0 14px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+kbd { font: inherit; }
+.drop { display: grid; gap: 4px; border: 2px dashed var(--soft); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.drop small { overflow-wrap: anywhere; }
+.check { margin-bottom: 14px; }
+input { accent-color: var(--go); margin: 3px 0 0; }
+small { display: block; color: var(--soft); font-size: 12px; }
+button, .button { display: block; text-align: center; text-decoration: none; width: 100%; padding: 10px; border: 1px solid var(--go); border-radius: 8px; font: inherit; font-weight: 600; background: var(--go); color: var(--go-ink); cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.hint, footer, #counts { color: var(--soft); font-size: 12px; }
+#headline { font-weight: 600; }
+#warnings { margin: 0 0 12px; padding-left: 18px; color: var(--warn); }
+#warnings:empty { display: none; }
+footer { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; }
+#result { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-top: 16px; }
+#result p { margin-bottom: 4px; }
+details { margin: 16px 0; }
+summary { cursor: pointer; color: var(--go); }
+details ol { margin-top: 8px; }
+a:not(.button) { color: var(--go); }
